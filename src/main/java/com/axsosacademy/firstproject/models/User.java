@@ -23,19 +23,19 @@ public class User {
 	private Long id;
 	
 	@NotNull
-	@Size(min = 5, max = 200)
+	@Size(min = 5, max = 200, message = "The firstname should be between 5 and 200 chars")
 	private String firstname;
 	
 	@NotNull
-	@Size(min = 5, max = 200)
+	@Size(min = 5, max = 200, message = "The lastname should be between 5 and 200 chars")
 	private String lastname;
 	
 	@NotNull
-	@Size(min = 10, max = 200)
+	@Size(min = 10, max = 200, message = "The Email should be between 10 and 200 chars")
 	private String email;
 	
 	@NotNull
-	@Size(min = 10, max = 200)
+	@Size(min = 10, max = 200, message = "The Password should be between 10 and 200 chars")
 	private String password;
 
 	@Column(updatable=false)

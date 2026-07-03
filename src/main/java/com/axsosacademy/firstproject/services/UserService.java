@@ -23,8 +23,7 @@ public class UserService {
 		return true;
 	}
 
-	public void createUser(String firstname, String lastname, String email, String password) {
-		User user = new User(firstname,lastname,email,password);
+	public void createUser(User user) {
 		userRepo.save( user   );
 		
 	}
