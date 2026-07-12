@@ -92,7 +92,12 @@
     </dependency>
 
 
-     
+
+    <dependency>
+    	<groupId>com.nasritech.footballleague</groupId>
+    	<artifactId>football-league</artifactId>
+    	<version>0.0.1-SNAPSHOT</version>
+    </dependency>
 	</dependencies>
 
 	<build>
