@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -32,17 +33,44 @@ public class User {
 	
 	@NotNull
 	@Size(min = 10, max = 200, message = "The Email should be between 10 and 200 chars")
+	@Email(message = "Invalid email format.")
 	private String email;
 	
 	@NotNull
 	@Size(min = 10, max = 200, message = "The Password should be between 10 and 200 chars")
 	private String password;
+	
+	@Transient
+    @Size(min =10, max  = 200,message = "The confirm must be at least 10 chars")
+    @NotNull(message = "The confirm password is required")
+    private String confirm;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getConfirm() {
+		return confirm;
+	}
+
+	public void setConfirm(String confirm) {
+		this.confirm = confirm;
+	}
 
 	@Column(updatable=false)
     @DateTimeFormat(pattern="yyyy-MM-dd")
     private Date createdAt;
     @DateTimeFormat(pattern="yyyy-MM-dd")
     private Date updatedAt;
+    
+    
+    
+    @OneToOne( mappedBy="user", fetch = FetchType.LAZY  )
+    private Address address;
     
     public User() {
     	
@@ -99,7 +127,15 @@ public class User {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	
 
+	public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
+	
+	
 
 }
